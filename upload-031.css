@@ -1,0 +1,90 @@
+/* Interface tokens. Figure palettes stay authored for clinical legibility. */
+:root {
+  --page-bg: #f2f6fb;
+  --surface: #ffffff;
+  --surface-soft: #f5f8fc;
+  --text-primary: #213349;
+  --text-secondary: #536e87;
+  --text-muted: #6c8299;
+  --border: #d4e0ec;
+  --accent: #176dd3;
+  --accent-soft: #e8f3ff;
+  --shadow: 0 8px 30px #244c7010;
+  --green: var(--accent);
+  --muted: var(--text-muted);
+  --cream: var(--page-bg);
+  color: var(--text-primary);
+  background: var(--page-bg);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --page-bg: #0b1420;
+  --surface: #132032;
+  --surface-soft: #192a3d;
+  --text-primary: #e3ecf7;
+  --text-secondary: #b0c1d5;
+  --text-muted: #91a8c1;
+  --border: #31465e;
+  --accent: #78b8ff;
+  --accent-soft: #203e5d;
+  --shadow: 0 8px 30px #00000030;
+  --green: var(--accent);
+  --muted: var(--text-muted);
+  --cream: var(--page-bg);
+  color: var(--text-primary);
+  background: var(--page-bg);
+  color-scheme: dark;
+}
+body { background: var(--page-bg); color: var(--text-primary); }
+
+:root[data-theme='dark'] :is(.app-header,.stage-panel,.library-card,.anatomy-workspace,.exploration-controls,.modal,.source-card,.reference-controls,.anatomy-console,.colon-console,.anatomy-view-switch,.spatial-view-controls,.histology-variant-controls) {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+:root[data-theme='dark'] :is(.canvas-toolbar,.canvas-bottom,.anatomy-settings summary,.clinical-note,.colon-context,.spatial-structures,.spatial-focus-controls,.spatial-caption,.spatial-invasion-key,.hbh-heading,.hbh-caption,.eh-context,.head-neck-atlas__caption,.ph-tools,.ph-hint,.ph-net-extent,.net-histology-controls,.gist-controls,.ph-scenarios) {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+:root[data-theme='dark'] :is(.brand-name,.module-title h1,.library-module h2,.stage-panel h3,.modal-heading h2,.source-content h3,.source-card h3,.control-heading h3,.settings-grid h4,.involvement-grid h4,.spatial-caption strong,.spatial-invasion-key b,.eh-context strong) { color: var(--text-primary); }
+:root[data-theme='dark'] :is(.brand-name span,.header-note,.app-header nav button,.toolbar-button,.module-meta,.framework-picker,.reference-control-bottom,.stage-panel p,.library-card p,.library-card dd,.library-card dt,.library-card-bottom,.library-results,.page-footer,.review-label,.source-content p,.source-card p,.source-card small,.help-step p,.modal-lead,.console-diameter,.console-footnote,.control-heading,.toggle-row,.toggle-row small,.layer-check,.model-explanation,.reference-panel .clinical-note p,.spatial-structures summary,.spatial-structures small,.spatial-caption p,.spatial-caption small,.spatial-invasion-key span,.spatial-invasion-key small,.hbh-heading small,.hbh-caption p,.hbh-caption small,.eh-context p,.eh-context .eh-specific,.eh-sources,.eh-sources a,.head-neck-atlas__orientation-note,.gist-controls small,.ph-scenarios p,.ph-layers summary) { color: var(--text-secondary); }
+:root[data-theme='dark'] :is(.eyebrow,.console-label,.stage-panel .eyebrow,.stage-result .eyebrow,.workspace-breadcrumb) { color: var(--text-muted); }
+:root[data-theme='dark'] :is(.stage-value,.reference-source,.toolbar-button.selected,.app-header nav button.active,.workspace-breadcrumb > span,.library-module svg,.library-card-bottom a,.source-card a,.reference-control-bottom .active,.empty-state button) { color: var(--accent); }
+:root[data-theme='dark'] .app-header nav button.active:after { background: var(--accent); }
+:root[data-theme='dark'] :is(.stage-divider,.toolbar-separator) { background: var(--border); }
+:root[data-theme='dark'] :is(.stage-panel,.anatomy-workspace,.library-card) { box-shadow: var(--shadow); }
+:root[data-theme='dark'] :is(.reference-scope,.next-stage,.library-card-bottom,.histology-variant-controls,.anatomy-settings,.source-discrepancy,.learning-note) { border-color: var(--border); }
+
+:root[data-theme='dark'] :is(.secondary-button,.library-filters select,.framework-picker select,.library-search,.search-box,.spatial-view-controls button,.spatial-focus-controls button,.spatial-structures label,.anatomy-view-switch button,.histology-variant-controls button,.ph-zoom button,.ph-scenario-options button,.ph-layer-list label,.ph-net-extent select,.gist-controls button,.reference-stage-tabs button,.control-chip span) {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+:root[data-theme='dark'] :is(.console-diameter input,.diameter-input input,.net-histology-controls input,.gist-controls input[type='number']) { background: var(--surface); border-color: var(--border); color: var(--text-primary); }
+:root[data-theme='dark'] .library-search input { color: var(--text-primary); }
+:root[data-theme='dark'] input::placeholder { color: var(--text-muted); opacity: 1; }
+:root[data-theme='dark'] :is(.reference-stage-tabs button.active,.colon-console .stage-steps button.active,.anatomy-view-switch button[aria-pressed='true'],.histology-variant-controls button[aria-pressed='true'],.spatial-view-controls button[aria-pressed='true'],.spatial-focus-controls button[aria-pressed='true'],.gist-controls button[aria-pressed='true'],.ph-scenario-options button[aria-pressed='true'],.control-chip.is-active span,.structure-pill,.icon-box,.live-category,.status-tag.available,.module-index,.head-neck-atlas__category) { background: var(--accent-soft); color: var(--accent); border-color: #4d78a2; }
+:root[data-theme='dark'] :is(.colon-console .stage-steps button > span,.colon-console .stage-steps button > small,.stage-steps button > span,.stage-steps button > small) { color: var(--text-secondary); }
+:root[data-theme='dark'] .stage-steps button.active > span { color: var(--accent); }
+:root[data-theme='dark'] :is(.secondary-button:hover,.reference-stage-tabs button:hover,.stage-steps button:not(.active):hover,.spatial-view-controls button:hover,.spatial-focus-controls button:hover,.anatomy-view-switch button:hover) { background: var(--accent-soft); color: var(--accent); }
+:root[data-theme='dark'] .primary-button { background: var(--accent); color: #0b1a2c; }
+:root[data-theme='dark'] .primary-button:hover { background: #a8d2ff; color: #0b1a2c; }
+:root[data-theme='dark'] .toggle-row input:checked + .switch { background: #4e98df; }
+:root[data-theme='dark'] .switch { background: #455a70; }
+:root[data-theme='dark'] .ph-hint kbd { background: #243c54; color: var(--text-primary); }
+:root[data-theme='dark'] .modal::backdrop { background: #030b15b5; }
+:root[data-theme='dark'] .skip-link { background: var(--surface); color: var(--text-primary); }
+
+/* Navigation is deliberately dark in both themes, with a deeper dark-mode shell. */
+:root[data-theme='dark'] .sidebar { background: #0d1d30; border-color: var(--border); }
+:root[data-theme='dark'] .sidebar-search { background: #19314b; border-color: #35516c; color: #d1e3f5; }
+:root[data-theme='dark'] .sidebar .module-link.selected { background: #234c70; }
+:root[data-theme='dark'] .sidebar .module-link:hover { background: #1b3955; }
+:root[data-theme='dark'] .sidebar .eyebrow { color: #9ab8d7; }
+
+/* Never invert or recolor medical imagery. The authored canvas background is
+   part of its palette, including labels, gross-size comparisons and overlays. */
+:root[data-theme='dark'] :is(.histology-canvas,.protocol-canvas,.protocol-histology,.ph-scroll,.hbh-histology,.endocrine-histology,.head-neck-atlas,.spatial-anatomy,.spatial-canvas,.gist-canvas,.pancreas-canvas,.histology-size-comparison) { color-scheme: light; }
+:root[data-theme='dark'] .protocol-histology { background: #fcfbf8; }
+:root[data-theme='dark'] .ph-scroll { background: #fcfbf8; }

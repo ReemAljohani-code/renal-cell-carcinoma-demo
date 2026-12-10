@@ -1,0 +1,90 @@
+{
+  "id": "renal-cell-carcinoma",
+  "name": "Renal cell carcinoma",
+  "shortName": "Kidney",
+  "group": "Genitourinary",
+  "protocolIds": [
+    "kidney-resection"
+  ],
+  "organ": "kidney",
+  "visual": "solid",
+  "edition": "AJCC 8th edition",
+  "source": {
+    "url": "https://www.cap.org/wp-content/uploads/2026/06/Kidney_4.3.0.0.REL_CAPCP.pdf?download=true",
+    "version": "4.3.0.0",
+    "pages": "8–9",
+    "checked": "2026-10-10"
+  },
+  "scope": "Renal-cell carcinoma pT; not renal-pelvis urothelial carcinoma or Wilms tumor.",
+  "caveat": "Size categories require confinement to kidney. Venous extension, sinus or perirenal invasion, and Gerota fascia can override size.",
+  "stages": [
+    {
+      "code": "pT1a",
+      "summary": "Kidney-confined tumor measures at most 40 mm.",
+      "structure": "Kidney",
+      "extent": 0.2,
+      "visualCue": "size",
+      "visualLabel": "Kidney",
+      "sizeMm": 30
+    },
+    {
+      "code": "pT1b",
+      "summary": "Kidney-confined tumor is over 40 through 70 mm.",
+      "structure": "Kidney",
+      "extent": 0.32,
+      "visualCue": "size",
+      "visualLabel": "Kidney",
+      "sizeMm": 55
+    },
+    {
+      "code": "pT2a",
+      "summary": "Kidney-confined tumor is over 70 through 100 mm.",
+      "structure": "Kidney",
+      "extent": 0.45,
+      "visualCue": "size",
+      "visualLabel": "Kidney",
+      "sizeMm": 85
+    },
+    {
+      "code": "pT2b",
+      "summary": "Kidney-confined tumor exceeds 100 mm.",
+      "structure": "Kidney",
+      "extent": 0.55,
+      "visualCue": "size",
+      "visualLabel": "Kidney",
+      "sizeMm": 110
+    },
+    {
+      "code": "pT3a",
+      "summary": "Tumor reaches renal vein/branches, pelvicalyceal system, sinus fat or perirenal fat, within Gerota fascia.",
+      "structure": "Renal vein / collecting system / renal fat",
+      "extent": 0.7,
+      "visualCue": "vessel",
+      "visualLabel": "Renal vein / collecting system / renal fat"
+    },
+    {
+      "code": "pT3b",
+      "summary": "Venous tumor extends into the vena cava below the diaphragm.",
+      "structure": "Inferior vena cava below diaphragm",
+      "extent": 0.82,
+      "visualCue": "vessel",
+      "visualLabel": "Inferior vena cava below diaphragm"
+    },
+    {
+      "code": "pT3c",
+      "summary": "Venous tumor extends above the diaphragm or invades the caval wall.",
+      "structure": "Inferior vena cava",
+      "extent": 0.9,
+      "visualCue": "vessel",
+      "visualLabel": "Inferior vena cava"
+    },
+    {
+      "code": "pT4",
+      "summary": "Tumor crosses Gerota fascia, including direct ipsilateral adrenal invasion.",
+      "structure": "Beyond Gerota fascia",
+      "extent": 0.98,
+      "visualCue": "adjacent",
+      "visualLabel": "Beyond Gerota fascia"
+    }
+  ]
+}
