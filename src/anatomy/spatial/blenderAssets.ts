@@ -3,6 +3,7 @@ import type { Object3D } from 'three';
 import type { ProtocolProfile, ReferenceStage } from '../../registry/profiles';
 import type { SpatialFinding } from './types';
 import type { Point3, SpatialSpecimen, SpecimenPart } from './types';
+import {morphKidney} from './kidneyMorph';
 import {wallLesionTransform, solidLesionTransform} from './blenderDeformation';
 
 interface BlenderAsset {
@@ -23,7 +24,7 @@ function point(value:unknown):Point3|undefined {
 /** Blender extras bind each exported mesh to its anatomical role and example.
  * Clone geometry before applying world transforms; cached GLBs stay immutable.
  */
-export function readBlenderSpecimen(scene:Object3D,profile:ProtocolProfile,stage:ReferenceStage,section:boolean):{specimen:SpatialSpecimen;finding:SpatialFinding} {
+function readAuthoredSpecimen(scene:Object3D,profile:ProtocolProfile,stage:ReferenceStage,section:boolean):{specimen:SpatialSpecimen;finding:SpatialFinding} {
   const asset=blenderAssets[profile.id],parts:SpecimenPart[]=[],lesions:SpecimenPart[]=[];
   const ids=new Map<string,number>();
   scene.updateMatrixWorld(true);
@@ -73,4 +74,23 @@ export function readBlenderSpecimen(scene:Object3D,profile:ProtocolProfile,stage
   if(!parts.length)throw new Error(`No Blender anatomy for ${profile.id}`);
   if(!lesions.length)throw new Error(`No Blender finding for ${profile.id} ${stage.code}`);
   return {specimen:{title:asset.title,mmPerUnit:asset.mmPerUnit,focus:asset.focus,view:asset.view,parts},finding:{parts:lesions,reveal:false,title:stage.structure,supported:true}};
+}
+
+const kidneyCache=new WeakMap<Object3D,Map<boolean,ReturnType<typeof readAuthoredSpecimen>[]>>();
+export function readBlenderSpecimen(scene:Object3D,profile:ProtocolProfile,stage:ReferenceStage,section:boolean) {
+  if(profile.id!=='renal-cell-carcinoma'||!stage.sizeMm||!/^pT[12][ab]$/.test(stage.code))return readAuthoredSpecimen(scene,profile,stage,section);
+  let modes=kidneyCache.get(scene);
+  if(!modes){modes=new Map();kidneyCache.set(scene,modes);}
+  let models=modes.get(section);
+  if(!models){
+    models=profile.stages.slice(0,4).map(preset=>{
+      const model=readAuthoredSpecimen(scene,profile,preset,section);
+      for(const part of [...model.specimen.parts,...model.finding.parts]){
+        if(part.geometry.index){const indexed=part.geometry;part.geometry=indexed.toNonIndexed();indexed.dispose();}
+      }
+      return model;
+    });
+    modes.set(section,models);
+  }
+  return morphKidney(models,Math.max(1,Math.min(110,stage.sizeMm)));
 }

@@ -101,3 +101,7 @@ variants, collecting-system branches and fat are simplified. The pale tumor
 boundary is a visual depiction of compressed tissue, not proof of an intact
 capsule or of confinement. Gross color does not establish tumor subtype or
 grade. Formal medical review remains pending.
+
+## Interactive size view
+
+The browser blends the four authored confined specimens over 0.1–11 cm; the primary tumor and compressed tissue rim change continuously with the surrounding renal envelope. The remeshed collecting system uses its canonical open walls with a smooth medial displacement. Values are displayed in centimeters; internal geometry retains millimeter calibration. Invasion examples remain distinct authored scenarios. This does not simulate biological growth or establish invasion from overlap.

@@ -2880,3 +2880,5 @@ kbd {
 .colon-console .stage-steps button { min-height:54px; }
 
 .net-invasion-caption{position:absolute;top:55px;left:22px;max-width:75%;background:#fffdf9dd;border-radius:5px;padding:8px 12px;font-size:12px;color:#76526d;pointer-events:none}
+
+.renal-size-controls{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:grid;gap:10px;max-width:480px}.renal-size-controls label{display:flex;justify-content:space-between;font-size:12px;font-weight:600}.renal-size-controls output{font-family:var(--font-mono);color:var(--accent)}.renal-size-controls input[type=range]{width:100%;accent-color:#ac8740;cursor:ew-resize;min-height:26px}.renal-size-controls small{font-size:11px;line-height:1.6;opacity:.8}
