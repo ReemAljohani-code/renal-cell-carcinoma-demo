@@ -1,7 +1,8 @@
 import {lazy, Suspense, useState} from 'react';
 import {Eye, Layers3, RotateCcw} from 'lucide-react';
 import {renalProfile as profile} from './registry/profiles';
-import {clampRenalSize, renalCentimeters, renalSizeMax, renalSizeStage} from './renalSize';
+import {clampRenalSize, renalSizeMax, renalSizeStage} from './renalSize';
+import {RenalSizeControls} from './components/RenalSizeControls';
 import {ThemeToggle} from './components/ThemeToggle';
 import {Modal} from './components/Modal';
 const SpatialAnatomy = lazy(() => import('./engines/SpatialAnatomy'));
@@ -38,7 +39,7 @@ export default function App() {
             <div className="reference-stage-tabs" role="group" aria-label="Category scenarios">{profile.stages.map((item, i) => <button key={item.code} aria-label={`View ${item.code} scenario`} aria-pressed={i===activeIndex} className={i===activeIndex?'active':''} onClick={() => select(i)}>{item.code}</button>)}</div>
             <div className="reference-control-bottom"><span>{activeIndex+1} / {profile.stages.length}</span><button disabled={activeIndex===0} onClick={() => select(activeIndex-1)}>Previous</button><button disabled={activeIndex===profile.stages.length-1} onClick={() => select(activeIndex+1)}>Next</button></div>
             <div className="renal-size-controls">
-              {resizable ? <><label htmlFor="renal-size">Tumor size <output>{renalCentimeters(stage.sizeMm!)} cm</output></label><input id="renal-size" aria-label="Tumor size in centimeters" type="range" min="0.1" max={renalSizeMax/10} step="0.01" value={renalCentimeters(stage.sizeMm!)} onChange={e=>resize(e.currentTarget.valueAsNumber*10)}/><small>Drag the golden tumor left or right to resize it. Confined to kidney.</small></> : <small>Explore invasion with the category buttons or ↕ handle. Size alone does not determine these categories.</small>}
+              <RenalSizeControls sizeMm={stage.sizeMm} onChange={resize} resetKey={resetKey}/>
             </div>
           </div>
           <div className="protocol-canvas"><Suspense fallback={<div className="model-loading">Loading kidney anatomy…</div>}><SpatialAnatomy profile={profile} stage={stage} labels={labels} normal={false} resetKey={resetKey} onStageChange={select} onSizeChange={resizable?resize:undefined} sizeMax={renalSizeMax}/></Suspense></div>
@@ -56,7 +57,7 @@ export default function App() {
     </main>
     {about&&<Modal title="About this demonstration" onClose={() => setAbout(false)}><div className="source-content">
       <p>Developed by <strong>Reem Aljohani</strong>.</p>
-      <p>Explore renal cell carcinoma through an original rotatable kidney specimen and eight illustrative pT category examples. Drag the golden tumor left or right to resize a kidney-confined example (0.1–11 cm), or use the size slider. Its category updates with the greatest dimension. Select invasion examples with the category buttons or vertical handle. Drag the surrounding anatomy to rotate, scroll or pinch to zoom, and select structures to inspect them.</p>
+      <p>Explore renal cell carcinoma through an original rotatable kidney specimen and eight illustrative pT category examples. Drag the golden tumor left or right to resize a kidney-confined example (0.1–11 cm), type a size in centimeters, or use the size slider. Its category updates with the greatest dimension. Select invasion examples with the category buttons or vertical handle. Drag the surrounding anatomy to rotate, scroll or pinch to zoom, and select structures to inspect them.</p>
       <p>The examples are separate scenarios, not a simulation of one patient's tumor progression. They retain the source edition and criteria from the existing project. Medical and anatomical review remains pending.</p>
       <h3>Source</h3><p><a href={sourceUrl} target="_blank" rel="noreferrer">CAP Kidney Resection {profile.source.version}, pages {profile.source.pages}</a> · {profile.edition}</p>
       <p>The 3D anatomy is an original teaching illustration, not a patient reconstruction. This demonstration does not determine clinical stage, prognosis, or treatment. CAP and AJCC do not endorse this application.</p>

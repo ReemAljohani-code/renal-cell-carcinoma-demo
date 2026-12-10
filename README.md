@@ -4,7 +4,7 @@
 
 [Open the live demonstration](https://reemaljohani-code.github.io/renal-cell-carcinoma-demo/)
 
-A standalone interactive teaching demonstration with an original 3D kidney specimen and eight illustrative pT category scenarios. It opens directly to renal cell carcinoma. Drag the golden tumor horizontally to resize it from 0.1 to 11 cm while confined to the kidney, with a live category update. A slider and keyboard-accessible size handle offer the same control. Invasion remains a separate set of category scenarios. Rotate and zoom the specimen, inspect structures, toggle labels and transparency, and switch categories using the buttons or draggable keyboard-accessible handle.
+A standalone interactive teaching demonstration with an original 3D kidney specimen and eight illustrative pT category scenarios. It opens directly to renal cell carcinoma. Drag the golden tumor horizontally to resize it from 0.1 to 11 cm while confined to the kidney, with a live category update. Type a size in centimeters, use the slider, or use the keyboard-accessible size handle. All three stay synchronized with the tumor. Invasion remains a separate set of category scenarios. Rotate and zoom the specimen, inspect structures, toggle labels and transparency, and switch categories using the buttons or draggable keyboard-accessible handle.
 
 The specimen stays open. The project name, logo, numbered module badge, and header scenario subtitle are omitted; the developer credit appears at the upper right.
 
